@@ -7,35 +7,25 @@ WhyDRS is a free educational resource about the financial markets in the United 
 
 
 ## Quick Start
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://github.dev/WhyDRS/DUNA-docs)
 
-### Prerequisites
-
-To begin development on the documentation, you will first need to install the following:
-
-- Node.js (v19, not higher): see https://nodejs.org/en/download/package-manager for details for your system
-- npm: e.g. `sudo apt install npm` on Ubuntu
-- yarn: `npm install yarn`
-
-### Development
-
-Once all the prerequisites have been installed, you can run the following commands:
+- **Small documentation change:** open the file on GitHub and use its pencil icon, or follow **Edit this page** from the published docs. Preview the Markdown, then commit to your own branch and propose the change for review. This needs no local software.
+- **Several files, without installing tools:** open the [GitHub web editor](https://github.dev/WhyDRS/DUNA-docs). It can edit and commit, but cannot run the site locally.
+- **A browser-based live preview:** open the repository's **Code → Codespaces** menu and create a codespace for the branch you want to edit. The [dev container configuration](.devcontainer/devcontainer.json) uses Node 24, installs the committed npm dependencies, and forwards port 3000 privately. In the terminal run `npm run start:container`, then open the forwarded port. If the setup was skipped or fails, run `npm ci` and retry. Codespaces availability and usage limits depend on your GitHub account.
+- **A local preview:** install [Node.js 24 LTS](https://nodejs.org/en/download) (npm is included). If you use nvm, run `nvm install && nvm use` in the checkout to read `.nvmrc`. No Yarn or global Docusaurus installation is needed.
 
 ```bash
-git clone https://github.com/whydrs/DUNA-docs
+git clone https://github.com/WhyDRS/DUNA-docs.git
 cd DUNA-docs
+npm ci
 npm run start
 ```
 
-This will begin the development server, and open a browser window/tab pointing
-to `http://localhost:3000/docs/`. This development server will auto-reload when
-it detects changes to the repository.
+Open [localhost:3000](http://localhost:3000). To check the output before requesting review, run `npm run build`; it produces `build/`, which should not be committed. For an exact local preview of that output, stop the development server and run `npm run serve`. Do not put account secrets or production credentials in the container, docs, or PR.
 
 ## Repository Structure
 
 - `/docs/` Contains all the documentation content.
-- `/comments/` Contains crowdsourced regulatory comments.
-- `/peitions/` Contains crowdsourced regulatory petitions.
+- `/meetings/` Contains community meeting agendas and records.
 - `/blog/` Contains community contributor posts.
 - `/src/` Contains non-documentation code files.
 - `/static/` Contains static assets like images.[^static]

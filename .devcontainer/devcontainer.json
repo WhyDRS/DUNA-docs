@@ -1,0 +1,13 @@
+{
+  "name": "WhyDRS Docs",
+  "image": "node:24-bookworm",
+  "remoteUser": "node",
+  "postCreateCommand": "npm ci",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "Docusaurus preview",
+      "onAutoForward": "notify"
+    }
+  }
+}
