@@ -86,6 +86,11 @@ const config = {
             position: 'right',
           },
           {
+            to: '/search',
+            label: 'Search',
+            position: 'right',
+          },
+          {
             href: 'https://www.whydrs.org/advocacy',
             label: 'Advocate',
             position: 'right',
@@ -133,8 +138,8 @@ const config = {
             title: 'More',
             items: [
               {
-                label: 'Database',
-                href: 'https://database.whydrs.org',
+                label: 'Learn about direct registration',
+                href: 'https://www.whydrs.org/how-to-register-shares',
               },
               {
                 label: 'GitHub',
@@ -155,6 +160,7 @@ const config = {
     }),
 
     plugins: [
+      require.resolve('./plugins/site-search.cjs'),
       [
         '@docusaurus/plugin-content-docs',
         {
