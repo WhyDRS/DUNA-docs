@@ -16,11 +16,13 @@ function HomepageHeader() {
           {siteConfig.title}
         </Heading>
         <p className="hero__subtitle">{siteConfig.tagline}</p>
+        <p>WhyDRS is a nonprofit association of individual investors working
+          to make direct ownership of shares easier to understand and use.</p>
         <div className={styles.buttons}>
           <Link
             className="button button--secondary button--lg"
             to="/docs/welcome">
-            Explore the Site!
+            About the association
           </Link>
         </div>
       </div>
@@ -29,10 +31,9 @@ function HomepageHeader() {
 }
 
 export default function Home() {
-  const {siteConfig} = useDocusaurusContext();
   return (
     <Layout
-      title={`Hello from ${siteConfig.title}`}
+      title="Home"
       description="WhyDRS is a nonprofit DAO advocating for the Direct Registration System.">
       <HomepageHeader />
       <main>

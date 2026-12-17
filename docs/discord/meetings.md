@@ -8,6 +8,8 @@ sidebar_position: 13
 We currently have two weekly meetings held [in our Discord](https://mee6.xyz/i/xyGz2buGJR) based on an availability poll.
 You can join all discussions (which are recorded) in the Discord event meeting channel.
 
+[Browse the public meeting archive](/meetings).
+
 ## Wednesdays
 
 8pm ET / 1am GMT

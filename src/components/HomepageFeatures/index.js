@@ -1,30 +1,36 @@
-import clsx from 'clsx';
+import Link from '@docusaurus/Link';
 import Heading from '@theme/Heading';
 import styles from './styles.module.css';
 
-const FeatureList = [];
-
-function Feature({Svg, title, description}) {
-  return (
-    <div className={clsx('col col--4')}>
-      <div className="text--center">
-        <Svg className={styles.featureSvg} role="img" />
-      </div>
-      <div className="text--center padding-horiz--md">
-        <Heading as="h3">{title}</Heading>
-        <p>{description}</p>
-      </div>
-    </div>
-  );
-}
+const features = [
+  {
+    title: 'Learn about WhyDRS',
+    description: 'Explore the association, direct registration, and our work for individual investors.',
+    to: '/docs/welcome',
+  },
+  {
+    title: 'Browse the meetings',
+    description: 'Find community meeting agendas, notes, and recordings when available.',
+    to: '/meetings',
+  },
+  {
+    title: 'Read community updates',
+    description: 'Catch up on WhyDRS news and posts from contributors.',
+    to: '/blog',
+  },
+];
 
 export default function HomepageFeatures() {
   return (
-    <section className={styles.features}>
+    <section className={styles.features} aria-labelledby="explore-heading">
       <div className="container">
+        <Heading as="h2" id="explore-heading" className="text--center">Explore WhyDRS</Heading>
         <div className="row">
-          {FeatureList.map((props, idx) => (
-            <Feature key={idx} {...props} />
+          {features.map(({title, description, to}) => (
+            <div key={to} className="col col--4 padding--md">
+              <Heading as="h3"><Link to={to}>{title}</Link></Heading>
+              <p>{description}</p>
+            </div>
           ))}
         </div>
       </div>
